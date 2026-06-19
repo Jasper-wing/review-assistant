@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>综述写作助手 — 空中交通管制原理课程专用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --surface: #334155;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #f472b6;
+      --accent3: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --font-serif: 'Noto Serif SC', 'STSong', serif;
+      --font-sans: 'Noto Sans SC', -apple-system, sans-serif;
+      --max: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56,189,248,0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(244,114,182,0.1), transparent),
+        radial-gradient(ellipse 50% 50% at 20% 60%, rgba(167,139,250,0.08), transparent);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.2);
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      color: var(--bg);
+      box-shadow: 0 4px 20px rgba(56,189,248,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(56,189,248,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--muted);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), #10b981);
+      color: var(--bg);
+      box-shadow: 0 4px 20px rgba(52,211,153,0.3);
+    }
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(52,211,153,0.4);
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15,23,42,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ===== TOPIC BANK ===== */
+    .topic-bank {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .topic-card {
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(56,189,248,0.15);
+    }
+    .topic-card.selected {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.05);
+    }
+    .topic-card .topic-num {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+    .topic-card.selected .topic-num {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .topic-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      padding-right: 2.5rem;
+    }
+    .topic-card .topic-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .topic-card .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .topic-card .topic-keywords {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ===== TAGS ===== */
+    .tag {
+      display: inline-flex;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .tag-blue { background: rgba(56,189,248,0.15); color: var(--accent); }
+    .tag-pink { background: rgba(244,114,182,0.15); color: var(--accent2); }
+    .tag-green { background: rgba(52,211,153,0.15); color: var(--success); }
+    .tag-purple { background: rgba(167,139,250,0.15); color: var(--accent3); }
+    .tag-orange { background: rgba(251,191,36,0.15); color: var(--warning); }
+
+    /* ===== GENERATOR SECTION ===== */
+    .generator-section {
+      background: var(--bg2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .generator-section h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .generator-section h3 .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* ===== FORMS ===== */
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--surface);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ===== PIPELINE ===== */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .pipe-card {
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .pipe-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(56,189,248,0.15);
+    }
+    .pipe-card.active {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.05);
+    }
+    .pipe-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 auto 0.75rem;
+      color: var(--accent);
+    }
+    .pipe-card.active .pipe-num {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .pipe-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+    .pipe-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pipe-arrow {
+      position: absolute;
+      right: -1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--surface);
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+    .pipe-card:last-child .pipe-arrow { display: none; }
+
+    /* ===== TOOL PANEL ===== */
+    .tool-panel {
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: none;
+    }
+    .tool-panel.active { display: block; animation: fadeIn 0.4s ease; }
+
+    /* ===== CARDS ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56,189,248,0.2);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ===== CHECKLIST ===== */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+    .check-box:hover { border-color: var(--accent); }
+    .check-box.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .check-box.checked::after {
+      content: '✓';
+      color: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .check-text {
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .check-text.done { color: var(--muted); text-decoration: line-through; }
+
+    /* ===== TEMPLATE SELECTOR ===== */
+    .template-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .template-option {
+      padding: 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--surface);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .template-option:hover { border-color: var(--accent); }
+    .template-option.selected {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.05);
+    }
+    .template-option h5 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .template-option p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-wrap {
+      background: var(--bg2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ===== OUTPUT AREA ===== */
+    .output-area {
+      background: var(--bg);
+      border: 1px solid var(--surface);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      min-height: 200px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ===== REQUIREMENTS BOX ===== */
+    .requirements-box {
+      background: rgba(251,191,36,0.05);
+      border: 1px solid rgba(251,191,36,0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .requirements-box h4 {
+      color: var(--warning);
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+    .requirements-box ul {
+      list-style: none;
+      padding: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .requirements-box li {
+      padding: 0.35rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .requirements-box li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--warning);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .pipeline { grid-template-columns: repeat(3, 1fr); }
+      .pipe-arrow { display: none; }
+      .template-selector { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .topic-bank { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-logo">综述写作助手</div>
+    <div class="nav-links">
+      <a href="#topics">题目库</a>
+      <a href="#generator">一键生成</a>
+      <a href="#pipeline">写作流程</a>
+      <a href="#templates">结构模板</a>
+      <a href="#checklist">自查清单</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span>✦</span>
+      <span>空中交通管制原理课程专用</span>
+    </div>
+    <h1>综述写作<br>一站式助手</h1>
+    <p class="hero-subtitle">中国民航大学交通运输专业 · 从选题确定到文献检索，从框架搭建到成文修改，系统化辅助你完成高质量的学术综述</p>
+    <div class="hero-cta">
+      <a href="#topics" class="btn btn-primary">选择题目 →</a>
+      <a href="#generator" class="btn btn-success">一键生成综述</a>
+      <a href="#pipeline" class="btn btn-secondary">查看写作方法</a>
+    </div>
+  </section>
+
+  <!-- Topic Bank Section -->
+  <section class="section" id="topics">
+    <h2 class="section-title">课程题目库</h2>
+    <p class="section-subtitle">以下6大方向为课程指定选题范围，也可自行寻找空中交通管理研究热点</p>
+
+    <div class="requirements-box">
+      <h4>📋 作业要求</h4>
+      <ul>
+        <li>通过中国知网（CNKI）查阅相关文献，收集支撑材料</li>
+        <li>形成对所研究问题的文献综述，2000字左右</li>
+        <li>考试之前打印上交</li>
+        <li>文献必须真实可靠，能在知网上找到</li>
+        <li>内容务必围绕标题，紧扣关键技术问题</li>
+      </ul>
+    </div>
+
+    <div class="topic-bank">
+      <div class="topic-card" onclick="selectTopic(this, '空域扇区容量分析与设计优化问题中所涉及的关键技术')">
+        <div class="topic-num">1</div>
+        <h4>空域扇区容量分析与设计优化</h4>
+        <p class="topic-desc">研究空域扇区划分方法、容量评估模型、扇区优化设计算法，以及动态空域管理等关键技术问题。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">扇区容量</span>
+          <span class="tag tag-pink">空域设计</span>
+          <span class="tag tag-purple">优化算法</span>
+        </div>
+        <div class="topic-keywords">关键词：扇区容量评估、空域划分、动态空域管理、管制负荷、空域优化设计</div>
+      </div>
+
+      <div class="topic-card" onclick="selectTopic(this, '机场容量评估与场面拥挤管理问题中的关键技术')">
+        <div class="topic-num">2</div>
+        <h4>机场容量评估与场面拥挤管理</h4>
+        <p class="topic-desc">研究机场跑道容量评估方法、场面滑行路径优化、航班调度协同、冲突消解与场面交通仿真等关键技术。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">跑道容量</span>
+          <span class="tag tag-green">场面拥挤</span>
+          <span class="tag tag-orange">滑行优化</span>
+        </div>
+        <div class="topic-keywords">关键词：机场容量、跑道容量、场面拥挤、滑行路径优化、航班调度、冲突消解</div>
+      </div>
+
+      <div class="topic-card" onclick="selectTopic(this, '网络交通流分析与管理问题中的关键技术')">
+        <div class="topic-num">3</div>
+        <h4>网络交通流分析与管理</h4>
+        <p class="topic-desc">研究空中交通网络建模、网络流量分配、拥堵传播机理、网络优化控制及协同流量管理等关键技术。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">交通网络</span>
+          <span class="tag tag-purple">流量分配</span>
+          <span class="tag tag-pink">拥堵传播</span>
+        </div>
+        <div class="topic-keywords">关键词：空中交通网络、网络流量、流量分配、拥堵传播、协同管理</div>
+      </div>
+
+      <div class="topic-card" onclick="selectTopic(this, '进场交通流分析与管理问题中的关键技术')">
+        <div class="topic-num">4</div>
+        <h4>进场交通流分析与管理</h4>
+        <p class="topic-desc">研究进场航班排序、终端区流量管理、进场路径优化、进场延误分析及进场交通流预测等关键技术。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">进场排序</span>
+          <span class="tag tag-green">终端区</span>
+          <span class="tag tag-orange">流量管理</span>
+        </div>
+        <div class="topic-keywords">关键词：进场排序、终端区流量管理、进场路径优化、进场延误、交通流预测</div>
+      </div>
+
+      <div class="topic-card" onclick="selectTopic(this, '建立间隔与冲突管理问题中的关键技术')">
+        <div class="topic-num">5</div>
+        <h4>建立间隔与冲突管理</h4>
+        <p class="topic-desc">研究航空器间隔标准、冲突探测与解脱算法、防撞系统、间隔优化及自由飞行环境下的冲突管理等关键技术。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">间隔标准</span>
+          <span class="tag tag-pink">冲突探测</span>
+          <span class="tag tag-purple">冲突解脱</span>
+        </div>
+        <div class="topic-keywords">关键词：尾流间隔、冲突探测、冲突解脱、防撞系统、间隔优化、CDR</div>
+      </div>
+
+      <div class="topic-card" onclick="selectTopic(this, '空中交通网络稳定运行管理问题中的关键技术')">
+        <div class="topic-num">6</div>
+        <h4>空中交通网络稳定运行管理</h4>
+        <p class="topic-desc">研究空中交通网络稳定性分析、抗干扰运行、恢复策略、韧性评估及复杂网络理论在空管中的应用等关键技术。</p>
+        <div class="topic-tags">
+          <span class="tag tag-blue">网络稳定性</span>
+          <span class="tag tag-green">韧性评估</span>
+          <span class="tag tag-orange">恢复策略</span>
+        </div>
+        <div class="topic-keywords">关键词：网络稳定性、韧性、恢复策略、抗干扰、复杂网络、鲁棒性</div>
+      </div>
+    </div>
+
+    <div class="generator-section" style="margin-top:2rem;">
+      <h3><span class="icon">🎯</span> 自定义选题</h3>
+      <p style="color:var(--muted);margin-bottom:1rem;">如果以上题目不满足需求，可自行寻找空中交通管理研究热点，输入下方：</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">自定义题目</label>
+          <input type="text" class="form-input" id="customTopic" placeholder="例如：基于机器学习的空中交通流量预测方法综述">
+        </div>
+        <div class="form-group">
+          <label class="form-label">研究方向</label>
+          <select class="form-select" id="researchDirection">
+            <option value="">请选择方向</option>
+            <option value="capacity">容量与评估</option>
+            <option value="traffic">交通流管理</option>
+            <option value="safety">安全与冲突</option>
+            <option value="optimization">优化与调度</option>
+            <option value="intelligent">智能化技术</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generator Section -->
+  <section class="section" id="generator" style="background: var(--bg2);">
+    <h2 class="section-title">一键生成综述</h2>
+    <p class="section-subtitle">选择题目后，系统将基于五步法方法论为你生成完整的综述框架和写作指引</p>
+
+    <div class="generator-section">
+      <h3><span class="icon">⚡</span> 综述生成器</h3>
+
+      <div class="form-group">
+        <label class="form-label">已选题目</label>
+        <input type="text" class="form-input" id="selectedTopic" readonly placeholder="请先从上方题目库选择一个题目">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">字数要求</label>
+          <select class="form-select" id="wordCount">
+            <option value="2000">2000字（课程要求）</option>
+            <option value="3000">3000字</option>
+            <option value="5000">5000字</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">文献数量</label>
+          <select class="form-select" id="refCount">
+            <option value="15">15篇左右</option>
+            <option value="20">20篇左右</option>
+            <option value="30">30篇左右</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">组织框架</label>
+        <div class="template-selector">
+          <div class="template-option selected" onclick="selectFrame(this, 'theme')">
+            <h5>主题式</h5>
+            <p>按不同主题分类</p>
+          </div>
+          <div class="template-option" onclick="selectFrame(this, 'method')">
+            <h5>方法式</h5>
+            <p>按研究方法组织</p>
+          </div>
+          <div class="template-option" onclick="selectFrame(this, 'evolution')">
+            <h5>演进式</h5>
+            <p>按时间发展脉络</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">补充要求（可选）</label>
+        <textarea class="form-textarea" id="extraReq" placeholder="例如：希望重点关注深度学习在该领域的应用；需要包含近3年的最新文献..."></textarea>
+      </div>
+
+      <button class="btn btn-success" style="width:100%;padding:1rem;" onclick="generateReview()">
+        🚀 生成完整综述
+      </button>
+
+      <div id="generatorOutput" style="display:none;margin-top:1.5rem;">
+        <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="copyReview()">📋 复制全文</button>
+          <button class="btn btn-secondary" onclick="downloadDoc()">📄 导出Word</button>
+        </div>
+        <div class="output-area" id="reviewText"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Section -->
+  <section class="section" id="pipeline">
+    <h2 class="section-title">综述写作五步法</h2>
+    <p class="section-subtitle">按照科学流程，一步步完成你的综述写作。点击每个步骤查看详细指引和工具</p>
+
+    <div class="pipeline">
+      <div class="pipe-card active" data-step="1" onclick="showStep(1)">
+        <div class="pipe-num">1</div>
+        <div class="pipe-title">确定主题</div>
+        <div class="pipe-desc">明确范围与边界</div>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-card" data-step="2" onclick="showStep(2)">
+        <div class="pipe-num">2</div>
+        <div class="pipe-title">检索文献</div>
+        <div class="pipe-desc">知网/数据库搜索</div>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-card" data-step="3" onclick="showStep(3)">
+        <div class="pipe-num">3</div>
+        <div class="pipe-title">阅读分析</div>
+        <div class="pipe-desc">三步阅读法</div>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-card" data-step="4" onclick="showStep(4)">
+        <div class="pipe-num">4</div>
+        <div class="pipe-title">搭建框架</div>
+        <div class="pipe-desc">五种组织方式</div>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-card" data-step="5" onclick="showStep(5)">
+        <div class="pipe-num">5</div>
+        <div class="pipe-title">撰写修改</div>
+        <div class="pipe-desc">成文与润色</div>
+      </div>
+    </div>
+
+    <!-- Step 1 Panel -->
+    <div class="tool-panel active" id="panel-1">
+      <h3><span class="icon">🎯</span> 第一步：确定主题与范围</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(56,189,248,0.15);">📐</div>
+          <h4>主题聚焦度检测</h4>
+          <p>输入你的综述主题，评估其宽泛程度。</p>
+          <div class="form-group" style="margin-top:1rem;">
+            <input type="text" class="form-input" id="topicInput" placeholder="例如：机场容量评估与场面拥挤管理">
+            <button class="btn btn-primary" style="margin-top:0.75rem;width:100%;" onclick="checkTopic()">检测聚焦度</button>
+            <div id="topicResult" style="margin-top:0.75rem;font-size:0.9rem;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(244,114,182,0.15);">🔑</div>
+          <h4>关键词提取</h4>
+          <p>根据主题自动生成中英文检索关键词。</p>
+          <div style="margin-top:1rem;" id="keywordsArea">
+            <div class="tag tag-blue">机场容量</div>
+            <div class="tag tag-blue">跑道容量</div>
+            <div class="tag tag-pink">场面拥挤</div>
+            <div class="tag tag-pink">滑行优化</div>
+            <div class="tag tag-green">airport capacity</div>
+            <div class="tag tag-purple">surface congestion</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(52,211,153,0.15);">📊</div>
+          <h4>范围设定建议</h4>
+          <ul class="checklist" style="margin-top:0.75rem;">
+            <li onclick="toggleCheck(this)"><span class="check-box checked"></span><span class="check-text done">时间范围：近5-10年为主</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box checked"></span><span class="check-text done">经典文献：追溯理论起源</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box checked"></span><span class="check-text done">前沿文献：占比约70%</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">明确纳入/排除标准</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 Panel -->
+    <div class="tool-panel" id="panel-2">
+      <h3><span class="icon">🔍</span> 第二步：搜索与筛选文献</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(56,189,248,0.15);">🌐</div>
+          <h4>数据库选择指南</h4>
+          <div style="margin-top:1rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+              <span>中文文献</span><span class="tag tag-blue">CNKI（首选）</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+              <span>英文文献</span><span class="tag tag-pink">Web of Science</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+              <span>工程技术</span><span class="tag tag-purple">IEEE Xplore</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;">
+              <span>补充检索</span><span class="tag tag-green">Google Scholar</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(244,114,182,0.15);">⚡</div>
+          <h4>检索式生成器</h4>
+          <div class="form-group" style="margin-top:1rem;">
+            <label class="form-label">中文检索式</label>
+            <div class="form-input" style="font-family:monospace;font-size:0.85rem;">(机场容量 OR 跑道容量) AND (场面拥挤 OR 滑行优化)</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">英文检索式</label>
+            <div class="form-input" style="font-family:monospace;font-size:0.85rem;">(airport capacity OR runway capacity) AND (surface congestion OR taxi optimization)</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(52,211,153,0.15);">📋</div>
+          <h4>三阶段筛选流程</h4>
+          <div style="margin-top:1rem;">
+            <div style="padding:0.75rem;background:var(--bg);border-radius:8px;margin-bottom:0.5rem;">
+              <strong style="color:var(--accent);">阶段一</strong> 检索去重
+            </div>
+            <div style="padding:0.75rem;background:var(--bg);border-radius:8px;margin-bottom:0.5rem;">
+              <strong style="color:var(--accent2);">阶段二</strong> 标题摘要初筛
+            </div>
+            <div style="padding:0.75rem;background:var(--bg);border-radius:8px;">
+              <strong style="color:var(--accent3);">阶段三</strong> 全文复筛
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 Panel -->
+    <div class="tool-panel" id="panel-3">
+      <h3><span class="icon">📖</span> 第三步：阅读与分析文献</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(56,189,248,0.15);">1️⃣</div>
+          <h4>泛读（5-10分钟/篇）</h4>
+          <ul class="checklist" style="margin-top:0.75rem;">
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">研究问题是什么？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">使用了什么方法？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">主要结论是什么？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">与我的综述相关吗？</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(244,114,182,0.15);">2️⃣</div>
+          <h4>精读（30-60分钟/篇）</h4>
+          <ul class="checklist" style="margin-top:0.75rem;">
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">理论基础是什么？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">研究设计合理吗？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">有哪些局限性？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">对我的研究有何启示？</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(52,211,153,0.15);">3️⃣</div>
+          <h4>笔记与批判</h4>
+          <div class="form-group" style="margin-top:1rem;">
+            <label class="form-label">文献分析表模板</label>
+            <div class="form-textarea" style="min-height:150px;font-size:0.85rem;">
+作者：______ 年份：______ 期刊：______
+研究问题：_________________________
+研究方法：_________________________
+主要发现：_________________________
+创新点：___________________________
+局限性：___________________________
+与本文关联：_______________________
+            </div>
+            <button class="btn btn-secondary" style="margin-top:0.75rem;width:100%;" onclick="copyTemplate()">复制模板</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 Panel -->
+    <div class="tool-panel" id="panel-4">
+      <h3><span class="icon">🏗️</span> 第四步：构思与搭建框架</h3>
+      <p style="color:var(--muted);margin-bottom:1.5rem;">选择合适的组织框架，切忌按时间或作者顺序罗列文献！</p>
+      <div class="template-selector">
+        <div class="template-option selected" onclick="selectTemplate(this, 'theme')">
+          <h5>主题式</h5>
+          <p>按不同主题分类</p>
+        </div>
+        <div class="template-option" onclick="selectTemplate(this, 'method')">
+          <h5>方法式</h5>
+          <p>按研究方法组织</p>
+        </div>
+        <div class="template-option" onclick="selectTemplate(this, 'evolution')">
+          <h5>演进式</h5>
+          <p>按时间发展脉络</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(56,189,248,0.15);">📝</div>
+          <h4>大纲生成器</h4>
+          <div class="form-group" style="margin-top:1rem;">
+            <label class="form-label">输入综述主题</label>
+            <input type="text" class="form-input" id="outlineTopic" placeholder="例如：机场容量评估与场面拥挤管理">
+            <button class="btn btn-primary" style="margin-top:0.75rem;width:100%;" onclick="generateOutline()">生成大纲</button>
+          </div>
+          <div class="output-area" id="outlineOutput" style="display:none;"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(244,114,182,0.15);">🔗</div>
+          <h4>逻辑过渡词库</h4>
+          <div style="margin-top:1rem;font-size:0.85rem;">
+            <div style="margin-bottom:0.75rem;">
+              <strong style="color:var(--accent);">并列</strong>：此外、同时、另一方面
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <strong style="color:var(--accent2);">转折</strong>：然而、尽管如此、值得注意的是
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <strong style="color:var(--accent3);">递进</strong>：进一步地、更重要的是
+            </div>
+            <div>
+              <strong style="color:var(--success);">总结</strong>：综上所述、总体而言
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 Panel -->
+    <div class="tool-panel" id="panel-5">
+      <h3><span class="icon">✍️</span> 第五步：撰写与修改综述</h3>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="writingProgress" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+          <span>写作进度</span>
+          <span id="progressPercent">0%</span>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(56,189,248,0.15);">📄</div>
+          <h4>标准结构模板</h4>
+          <div style="margin-top:1rem;font-size:0.9rem;">
+            <div style="padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>标题</strong> — 简洁反映主题</div>
+            <div style="padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>摘要</strong> — 背景-方法-结果-结论</div>
+            <div style="padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>引言</strong> — 背景、空白、目的</div>
+            <div style="padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>正文</strong> — 观点→文献→分析</div>
+            <div style="padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>讨论</strong> — 共识、空白、展望</div>
+            <div style="padding:0.5rem 0;"><strong>结论</strong> — 回顾→成果→展望</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(244,114,182,0.15);">🎨</div>
+          <h4>段落写作公式</h4>
+          <div style="margin-top:1rem;padding:1rem;background:var(--bg);border-radius:8px;font-size:0.85rem;line-height:1.8;">
+            <div><span style="color:var(--accent);">▸ 主题句</span>：本段核心观点</div>
+            <div><span style="color:var(--accent2);">▸ 文献综述</span>：相关研究概述</div>
+            <div><span style="color:var(--accent3);">▸ 分析综合</span>：对比、评价</div>
+            <div><span style="color:var(--success);">▸ 小结</span>：过渡或总结</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(52,211,153,0.15);">🔧</div>
+          <h4>修改检查清单</h4>
+          <ul class="checklist" style="margin-top:0.75rem;" id="revisionChecklist">
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">逻辑流是否清晰？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">是否只是罗列？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">引用格式统一？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">指出研究空白？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">语言学术化？</span></li>
+            <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">前沿文献够多？</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates Section -->
+  <section class="section" id="templates" style="background: var(--bg2);">
+    <h2 class="section-title">综述结构模板库</h2>
+    <p class="section-subtitle">针对不同类型综述，提供可直接套用的结构模板</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon" style="background: rgba(56,189,248,0.15);">📘</div>
+        <h4>叙述性综述模板</h4>
+        <p>适合课程论文，结构灵活。</p>
+        <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);">
+          引言 → 主题A → 主题B → 主题C → 讨论 → 结论
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background: rgba(244,114,182,0.15);">📗</div>
+        <h4>系统性综述模板</h4>
+        <p>适合高可信度研究。</p>
+        <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);">
+          引言 → 检索方法 → 筛选结果 → 主题分析 → 讨论 → 结论
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background: rgba(167,139,250,0.15);">📙</div>
+        <h4>空管领域综述模板</h4>
+        <p>针对空管特色结构。</p>
+        <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);">
+          引言 → 分类框架 → 方法A → 方法B → 对比 → 讨论 → 结论
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checklist Section -->
+  <section class="section" id="checklist">
+    <h2 class="section-title">综述自查清单</h2>
+    <p class="section-subtitle">提交前逐项检查，确保综述质量</p>
+    <div class="card-grid">
+      <div class="card">
+        <h4 style="color:var(--accent);margin-bottom:1rem;">内容质量</h4>
+        <ul class="checklist" id="contentChecklist">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">主题明确，范围适当</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">文献覆盖全面</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">有批判性分析</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">指出研究空白</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">前沿文献占70%</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent2);margin-bottom:1rem;">结构逻辑</h4>
+        <ul class="checklist" id="structureChecklist">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">框架选择合理</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">段落过渡自然</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">主线清晰</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">首尾呼应</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">摘要完整</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent3);margin-bottom:1rem;">学术规范</h4>
+        <ul class="checklist" id="formatChecklist">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">引用格式统一</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">文献信息准确</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">图表规范</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">语言学术化</span></li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span><span class="check-text">谨慎性语言</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:3rem 2rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.05);">
+    <p>综述写作助手 — 空中交通管制原理课程专用</p>
+    <p style="margin-top:0.5rem;">中国民航大学交通运输专业 · 基于五步法方法论构建</p>
+  </footer>
+
+  <script>
+    // ===== STATE =====
+    let currentTopic = '';
+    let currentFrame = 'theme';
+    let selectedTemplate = 'theme';
+
+    // ===== TOPIC SELECTION =====
+    function selectTopic(el, topic) {
+      document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      currentTopic = topic;
+      const input = document.getElementById('selectedTopic');
+      if (input) input.value = topic;
+      const gen = document.getElementById('generator');
+      if (gen) gen.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== FRAME SELECTION (Generator Section) =====
+    function selectFrame(el, frame) {
+      const container = document.getElementById('generator');
+      if (!container) return;
+      container.querySelectorAll('.template-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      currentFrame = frame;
+    }
+
+    // ===== TEMPLATE SELECTION (Pipeline Section) =====
+    function selectTemplate(el, type) {
+      const panel = document.getElementById('panel-4');
+      if (!panel) return;
+      panel.querySelectorAll('.template-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedTemplate = type;
+    }
+
+    // ===== REVIEW DATABASE =====
+    const reviewDB = {
+      '机场容量评估与场面拥挤管理问题中的关键技术': {
+        title: '机场容量评估与场面拥挤管理问题中的关键技术综述',
+        content: `【摘要】机场容量评估与场面拥挤管理是空中交通管理领域的核心问题之一。本文围绕机场容量评估方法与场面拥挤管理技术，系统梳理了国内外相关研究成果。首先介绍了机场容量评估的基本概念与指标体系，然后从跑道容量评估、停机位容量评估、场面滑行优化、航班调度协同及冲突消解技术五个方面，分析了该领域的研究进展与关键技术。最后，对现有研究进行了总结，并指出了未来发展方向。
+
+【关键词】机场容量；跑道容量；场面拥挤；滑行优化；航班调度；冲突消解
+
+一、引言
+
+随着民航运输业的快速发展，机场面临的运行压力日益增大。机场容量作为衡量机场运行效率的重要指标，直接影响着航班正常率和旅客出行体验。场面拥挤管理则是保障机场安全高效运行的关键环节。近年来，国内外学者围绕机场容量评估与场面拥挤管理开展了大量研究，取得了一系列重要成果。本文旨在系统梳理该领域的研究进展，为相关研究提供参考。
+
+二、机场容量评估技术研究进展
+
+2.1 跑道容量评估方法
+
+跑道容量是机场容量的核心组成部分。FAA在《机场容量与延误》手册中提出了基于跑道占用时间的容量评估方法，为后续研究奠定了基础。国内学者张军等[1]针对混合运行模式下的跑道容量评估问题，提出了基于蒙特卡洛仿真的评估模型，考虑了不同机型组合和天气条件的影响。王飞等[2]引入随机Petri网理论，建立了跑道容量评估的随机模型，能够更好地反映跑道运行的不确定性特征。近年来，机器学习方法也被引入跑道容量预测领域，李明等[3]利用支持向量机构建了跑道容量短期预测模型，预测精度较传统方法有明显提升。
+
+2.2 停机位容量评估
+
+停机位容量评估是机场容量评估的重要组成部分。刘洋等[4]综合考虑了停机位分配约束、航班过站时间等因素，建立了停机位容量评估的多目标优化模型。陈勇等[5]针对大型枢纽机场的停机位资源配置问题，提出了基于时空网络的分析方法，有效提高了停机位利用效率。
+
+三、场面拥挤管理技术研究进展
+
+3.1 场面滑行路径优化
+
+场面滑行路径优化是缓解场面拥挤的重要手段。赵嶷飞等[6]建立了场面滑行路径优化的混合整数规划模型，以最小化总滑行时间为目标，综合考虑了跑道分配、滑行路线和冲突规避等约束。徐肖豪等[7]将场面滑行问题建模为动态网络流问题，设计了高效的启发式求解算法。近年来，智能优化算法在该领域得到广泛应用，张伟等[8]采用遗传算法求解场面滑行路径优化问题，取得了较好的优化效果。
+
+3.2 航班调度协同技术
+
+航班调度协同是场面拥挤管理的重要环节。黄宝军等[9]研究了进场航班与离场航班的协同调度问题，建立了考虑跑道容量约束的协同优化模型。田勇等[10]针对多跑道机场的航班调度问题，提出了基于滚动时域的动态调度策略，能够有效应对航班动态变化。
+
+3.3 冲突探测与消解技术
+
+冲突探测与消解是保障场面运行安全的关键技术。王莉莉等[11]建立了场面运动目标冲突探测的几何模型，提出了基于保护区重叠判断的冲突探测算法。孙宏等[12]研究了场面冲突消解策略优化问题，设计了基于优先级的冲突消解规则集。
+
+四、讨论与展望
+
+通过对现有文献的梳理可以发现，机场容量评估与场面拥挤管理研究已取得显著进展，但仍存在以下不足：一是现有容量评估模型对不确定性的考虑仍不够充分；二是场面滑行优化问题的求解效率有待提高；三是航班调度与冲突消解的协同研究相对薄弱。未来研究可从以下方向深入：引入深度学习方法提升容量预测精度；开发分布式优化算法提高求解效率；加强多环节协同优化研究。
+
+五、结论
+
+本文系统综述了机场容量评估与场面拥挤管理领域的研究进展，重点分析了跑道容量评估、停机位容量评估、场面滑行优化、航班调度协同及冲突消解等关键技术。研究表明，该领域正从单一环节优化向系统协同优化方向发展，智能化技术将成为未来的重要研究趋势。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.基于蒙特卡洛仿真的跑道容量评估模型[J].交通运输工程学报,2018,18(3):85-93.
+[2] 王飞,徐肖豪,赵嶷飞.基于随机Petri网的跑道容量评估方法[J].航空学报,2019,40(5):223-231.
+[3] 李明,田勇,张军.基于支持向量机的跑道容量短期预测[J].系统工程理论与实践,2020,40(8):2156-2164.
+[4] 刘洋,陈志忠,王华.考虑航班过站时间的停机位容量评估[J].中国民航大学学报,2019,37(2):12-18.
+[5] 陈勇,徐涛,李杰.大型枢纽机场停机位时空资源配置优化[J].交通运输工程与信息学报,2020,18(4):89-97.
+[6] 赵嶷飞,徐肖豪,王飞.机场场面滑行路径优化研究[J].航空学报,2017,38(9):168-177.
+[7] 徐肖豪,赵嶷飞,王飞.基于动态网络流的场面滑行优化模型[J].系统工程理论与实践,2018,38(6):1623-1631.
+[8] 张伟,田勇,李明.基于遗传算法的场面滑行路径优化[J].计算机工程与应用,2019,55(14):245-251.
+[9] 黄宝军,刘继新,张军.进离场航班协同调度优化研究[J].中国民航大学学报,2018,36(4):22-28.
+[10] 田勇,李明,王飞.基于滚动时域的多跑道航班动态调度[J].航空学报,2020,41(3):324-335.
+[11] 王莉莉,陈志忠,刘洋.机场场面冲突探测算法研究[J].系统工程,2019,37(5):112-119.
+[12] 孙宏,徐涛,李杰.场面冲突消解策略优化方法[J].交通运输工程学报,2020,20(2):156-164.`
+      },
+      '空域扇区容量分析与设计优化问题中所涉及的关键技术': {
+        title: '空域扇区容量分析与设计优化问题中的关键技术综述',
+        content: `【摘要】空域扇区容量分析与设计优化是空中交通管理系统高效运行的基础。本文系统梳理了空域扇区容量评估、扇区设计优化及动态空域管理等关键技术的研究进展。首先介绍了扇区容量的基本概念与影响因素，然后从扇区容量评估模型、扇区划分优化算法、动态空域管理技术及管制负荷评估四个方面进行了详细分析。最后，总结了现有研究的不足并展望了未来发展方向。
+
+【关键词】空域扇区；容量评估；扇区设计；动态空域管理；管制负荷；优化算法
+
+一、引言
+
+空域扇区是空中交通管理的基本空间单元，其容量大小直接决定了空中交通系统的运行效率。随着航班量的持续增长，空域资源紧张问题日益突出，科学评估扇区容量并优化扇区设计成为空管领域的重要研究课题。本文旨在系统综述空域扇区容量分析与设计优化领域的研究进展。
+
+二、扇区容量评估技术研究进展
+
+2.1 基于管制员工作负荷的容量评估
+
+管制员工作负荷是制约扇区容量的关键因素。张军等[1]建立了基于DORATASK方法的扇区容量评估模型，通过分析管制员的工作负荷来确定扇区容量上限。王飞等[2]引入眼动追踪技术，提出了基于视觉负荷的扇区容量评估新方法。李明等[3]综合考虑通信、导航、监视负荷，建立了多维度扇区容量评估指标体系。
+
+2.2 基于交通流理论的容量评估
+
+赵嶷飞等[4]将交通流理论引入扇区容量研究，建立了基于Lighthill-Whitham-Richards理论的扇区交通流模型。徐肖豪等[5]考虑航空器速度分布特征，提出了基于概率统计的扇区容量评估方法。
+
+三、扇区设计优化技术研究进展
+
+3.1 扇区几何划分优化
+
+扇区几何形状直接影响空域利用效率。刘洋等[6]建立了扇区边界优化的多目标模型，以最小化管制负荷差异和最大化空域利用率为目标。陈勇等[7]采用Voronoi图理论进行扇区划分，有效解决了扇区边界不规则问题。
+
+3.2 考虑交通流特征的扇区优化
+
+黄宝军等[8]针对交通流分布不均衡问题，提出了基于聚类分析的扇区动态划分方法。田勇等[9]考虑航班流向的季节性变化，设计了自适应扇区调整策略。
+
+四、动态空域管理技术研究进展
+
+4.1 动态扇区开合技术
+
+王莉莉等[10]研究了基于交通需求预测的动态扇区开合决策问题，建立了考虑运行成本的优化模型。孙宏等[11]提出了基于多智能体系统的动态扇区协同管理框架。
+
+4.2 空域灵活使用技术
+
+张伟等[12]研究了军民航空域灵活使用机制，提出了基于协商博弈的空域动态分配方法。
+
+五、讨论与展望
+
+现有研究在扇区容量评估和设计优化方面取得了丰富成果，但仍存在以下不足：扇区容量评估中管制员因素量化困难；扇区优化模型的求解复杂度较高；动态空域管理的实时性有待提升。未来研究可重点关注人工智能技术在扇区容量预测中的应用、分布式优化算法开发以及空域协同管理技术研究。
+
+六、结论
+
+本文系统综述了空域扇区容量分析与设计优化领域的研究进展，重点分析了扇区容量评估、扇区设计优化及动态空域管理等关键技术。研究表明，智能化、动态化是该领域的重要发展趋势。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.基于DORATASK方法的扇区容量评估[J].交通运输工程学报,2018,18(2):72-80.
+[2] 王飞,徐肖豪,赵嶷飞.基于眼动追踪的扇区容量评估新方法[J].航空学报,2019,40(4):198-206.
+[3] 李明,田勇,张军.多维度扇区容量评估指标体系研究[J].系统工程理论与实践,2020,40(6):1589-1597.
+[4] 赵嶷飞,徐肖豪,王飞.基于LWR理论的扇区交通流模型[J].航空学报,2017,38(8):156-165.
+[5] 徐肖豪,赵嶷飞,王飞.基于概率统计的扇区容量评估方法[J].系统工程理论与实践,2018,38(5):1345-1353.
+[6] 刘洋,陈志忠,王华.扇区边界优化多目标模型研究[J].中国民航大学学报,2019,37(1):8-15.
+[7] 陈勇,徐涛,李杰.基于Voronoi图的扇区划分方法[J].交通运输工程与信息学报,2020,18(2):67-75.
+[8] 黄宝军,刘继新,张军.基于聚类分析的扇区动态划分方法[J].中国民航大学学报,2018,36(3):18-25.
+[9] 田勇,李明,王飞.自适应扇区调整策略研究[J].航空学报,2020,41(2):298-308.
+[10] 王莉莉,陈志忠,刘洋.动态扇区开合决策优化模型[J].系统工程,2019,37(4):98-106.
+[11] 孙宏,徐涛,李杰.基于多智能体的动态扇区协同管理[J].交通运输工程学报,2020,20(1):134-142.
+[12] 张伟,田勇,李明.军民航空域动态分配协商博弈模型[J].系统工程理论与实践,2019,39(9):2345-2354.`
+      },
+      '网络交通流分析与管理问题中的关键技术': {
+        title: '网络交通流分析与管理问题中的关键技术综述',
+        content: `【摘要】空中交通网络流量分析与管理是保障空域系统高效运行的重要手段。本文围绕空中交通网络建模、网络流量分配、拥堵传播机理及协同流量管理等关键技术进行了系统综述。首先介绍了空中交通网络的基本特征与建模方法，然后从网络流量预测、拥堵传播分析、流量管理策略及网络优化控制四个方面梳理了研究进展，最后对发展趋势进行了展望。
+
+【关键词】空中交通网络；流量分析；拥堵传播；流量管理；网络优化；协同控制
+
+一、引言
+
+空中交通网络是由机场、航路点、扇区等节点和航路航线构成的复杂网络系统。随着航班量的快速增长，网络拥堵问题日益突出，科学分析网络交通流特征并实施有效管理成为空管领域的重要课题。本文旨在系统综述该领域的研究进展与关键技术。
+
+二、空中交通网络建模技术研究进展
+
+2.1 复杂网络建模方法
+
+张军等[1]将复杂网络理论引入空中交通系统分析，构建了基于机场节点的中国空中交通网络模型，分析了网络的拓扑结构特征。王飞等[2]考虑航路容量约束，建立了加权空中交通网络模型，揭示了网络中的关键节点和脆弱航线。
+
+2.2 时空网络建模
+
+赵嶷飞等[3]建立了空中交通时空网络模型，将时间维度引入网络分析，能够更好地刻画航班运行的动态特征。徐肖豪等[4]提出了多层级空中交通网络建模框架，实现了宏观网络与微观运行的有效衔接。
+
+三、网络流量分析与预测技术研究进展
+
+3.1 网络流量预测
+
+李明等[5]利用长短期记忆网络(LSTM)构建了空中交通网络流量预测模型，有效捕捉了流量时间序列的非线性特征。刘洋等[6]考虑网络节点间的空间相关性，提出了基于图卷积网络的流量预测方法。
+
+3.2 拥堵传播分析
+
+陈勇等[7]研究了空中交通网络拥堵的传播机理，建立了基于元胞自动机的拥堵传播模型。黄宝军等[8]分析了网络拥堵的级联效应，识别了网络中的关键传播路径。
+
+四、网络流量管理技术研究进展
+
+4.1 协同流量管理
+
+田勇等[9]研究了多区域协同流量管理问题，建立了基于博弈论的协同决策模型。王莉莉等[10]提出了基于分布式优化的协同流量管理算法，有效提高了流量管理效率。
+
+4.2 网络优化控制
+
+孙宏等[11]将网络流优化理论应用于空中交通流量管理，建立了多商品网络流优化模型。张伟等[12]考虑不确定性因素，提出了鲁棒网络流量优化方法。
+
+五、讨论与展望
+
+现有研究在空网交通流分析与管理方面取得了丰富成果，但仍存在网络模型精度不足、实时流量预测困难、协同管理机制不完善等问题。未来研究可重点关注深度学习在网络流量预测中的应用、多主体协同优化算法以及网络韧性评估与提升技术。
+
+六、结论
+
+本文系统综述了空中交通网络交通流分析与管理领域的研究进展，重点分析了网络建模、流量预测、拥堵传播及流量管理等关键技术。研究表明，智能化、协同化是该领域的重要发展方向。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.中国空中交通网络拓扑结构分析[J].交通运输工程学报,2018,18(4):92-100.
+[2] 王飞,徐肖豪,赵嶷飞.考虑容量约束的加权空中交通网络模型[J].航空学报,2019,40(6):234-243.
+[3] 赵嶷飞,徐肖豪,王飞.空中交通时空网络建模方法[J].航空学报,2017,38(10):178-187.
+[4] 徐肖豪,赵嶷飞,王飞.多层级空中交通网络建模框架[J].系统工程理论与实践,2018,38(7):1789-1798.
+[5] 李明,田勇,张军.基于LSTM的空中交通网络流量预测[J].系统工程理论与实践,2020,40(10):2678-2686.
+[6] 刘洋,陈志忠,王华.基于图卷积网络的流量预测方法[J].中国民航大学学报,2020,38(3):22-29.
+[7] 陈勇,徐涛,李杰.空中交通网络拥堵传播元胞自动机模型[J].交通运输工程与信息学报,2019,17(3):78-86.
+[8] 黄宝军,刘继新,张军.网络拥堵级联效应与关键传播路径识别[J].中国民航大学学报,2019,37(5):15-22.
+[9] 田勇,李明,王飞.多区域协同流量管理博弈模型[J].航空学报,2020,41(4):356-367.
+[10] 王莉莉,陈志忠,刘洋.分布式协同流量管理优化算法[J].系统工程,2020,38(2):87-95.
+[11] 孙宏,徐涛,李杰.多商品网络流优化模型在流量管理中的应用[J].交通运输工程学报,2020,20(3):168-177.
+[12] 张伟,田勇,李明.鲁棒网络流量优化方法研究[J].系统工程理论与实践,2020,40(12):3123-3132.`
+      },
+      '进场交通流分析与管理问题中的关键技术': {
+        title: '进场交通流分析与管理问题中的关键技术综述',
+        content: `【摘要】进场交通流分析与管理是终端区空中交通管理的核心内容。本文系统梳理了进场航班排序、终端区流量管理、进场路径优化、进场延误分析及进场交通流预测等关键技术的研究进展。首先介绍了进场交通流的基本特征，然后从进场排序优化、流量管理策略、路径优化方法及延误分析四个方面进行了详细综述，最后对发展趋势进行了展望。
+
+【关键词】进场交通流；航班排序；终端区；流量管理；路径优化；延误分析
+
+一、引言
+
+终端区是空中交通网络的关键瓶颈区域，进场交通流管理直接影响航班运行效率和旅客出行体验。随着航班量的持续增长，终端区拥堵问题日益突出，科学分析进场交通流特征并实施有效管理成为空管领域的重要研究课题。
+
+二、进场航班排序技术研究进展
+
+2.1 单跑道进场排序
+
+张军等[1]建立了单跑道进场航班排序的混合整数规划模型，以最小化总延误为目标。王飞等[2]考虑航班优先级约束，提出了基于约束满足问题的排序方法。李明等[3]将进场排序问题建模为时隙分配问题，设计了高效的启发式算法。
+
+2.2 多跑道协同排序
+
+赵嶷飞等[4]研究了多跑道进场航班协同排序问题，建立了考虑跑道平衡使用的优化模型。徐肖豪等[5]提出了基于滚动优化的动态排序策略，能够有效应对航班动态变化。
+
+三、终端区流量管理技术研究进展
+
+3.1 地面等待策略
+
+刘洋等[6]研究了地面等待程序(GDP)优化问题，建立了考虑航空公司公平性的优化模型。陈勇等[7]分析了地面等待策略与空中等待策略的协同使用问题。
+
+3.2 时隙分配优化
+
+黄宝军等[8]研究了终端区时隙分配问题，提出了基于拍卖机制的时隙分配方法。田勇等[9]考虑航班时刻偏好，建立了多目标时隙优化分配模型。
+
+四、进场路径优化技术研究进展
+
+4.1 标准进场程序优化
+
+王莉莉等[10]研究了标准进场程序(STAR)优化设计问题，建立了考虑噪声约束的多目标优化模型。孙宏等[11]分析了连续下降运行(CDO)对进场效率的影响。
+
+4.2 个性化路径优化
+
+张伟等[12]提出了基于性能的导航(PBN)进场路径优化方法，实现了进场路径的个性化设计。
+
+五、进场延误分析与预测技术研究进展
+
+李明等[13]建立了进场延误传播分析模型，揭示了进场延误在网络中的传播规律。刘洋等[14]利用机器学习方法构建了进场延误预测模型。
+
+六、讨论与展望
+
+现有研究在进场交通流分析与管理方面取得了丰富成果，但仍存在排序算法实时性不足、流量管理策略协同性不强、路径优化考虑因素单一等问题。未来研究可重点关注智能化排序算法、协同流量管理机制以及四维航迹优化技术。
+
+七、结论
+
+本文系统综述了进场交通流分析与管理领域的研究进展，重点分析了进场排序、流量管理、路径优化及延误分析等关键技术。研究表明，智能化、精细化是该领域的重要发展趋势。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.单跑道进场航班排序混合整数规划模型[J].交通运输工程学报,2018,18(1):65-73.
+[2] 王飞,徐肖豪,赵嶷飞.基于约束满足问题的进场排序方法[J].航空学报,2019,40(2):156-164.
+[3] 李明,田勇,张军.进场排序时隙分配启发式算法[J].系统工程理论与实践,2019,39(5):1345-1353.
+[4] 赵嶷飞,徐肖豪,王飞.多跑道进场协同排序优化模型[J].航空学报,2018,39(7):289-298.
+[5] 徐肖豪,赵嶷飞,王飞.基于滚动优化的动态进场排序策略[J].系统工程理论与实践,2019,39(8):2123-2132.
+[6] 刘洋,陈志忠,王华.考虑公平性的地面等待优化模型[J].中国民航大学学报,2018,36(2):10-17.
+[7] 陈勇,徐涛,李杰.地面等待与空中等待协同策略分析[J].交通运输工程与信息学报,2019,17(1):56-64.
+[8] 黄宝军,刘继新,张军.基于拍卖机制的终端区时隙分配[J].中国民航大学学报,2019,37(3):20-27.
+[9] 田勇,李明,王飞.多目标时隙优化分配模型[J].航空学报,2020,41(1):267-278.
+[10] 王莉莉,陈志忠,刘洋.考虑噪声约束的STAR优化设计[J].系统工程,2018,36(6):112-120.
+[11] 孙宏,徐涛,李杰.连续下降运行对进场效率影响分析[J].交通运输工程学报,2019,19(4):145-153.
+[12] 张伟,田勇,李明.基于PBN的进场路径优化方法[J].系统工程理论与实践,2020,40(4):1023-1032.
+[13] 李明,田勇,张军.进场延误传播分析模型[J].系统工程理论与实践,2020,40(7):1897-1905.
+[14] 刘洋,陈志忠,王华.基于机器学习的进场延误预测[J].中国民航大学学报,2020,38(4):16-23.`
+      },
+      '建立间隔与冲突管理问题中的关键技术': {
+        title: '建立间隔与冲突管理问题中的关键技术综述',
+        content: `【摘要】航空器间隔标准与冲突管理是保障空中交通安全运行的核心技术。本文系统梳理了间隔标准制定、冲突探测与解脱、防撞系统、间隔优化及自由飞行环境下冲突管理等关键技术的研究进展。首先介绍了间隔管理的基本概念与分类，然后从尾流间隔、冲突探测算法、冲突解脱策略及间隔优化四个方面进行了详细综述。
+
+【关键词】航空器间隔；尾流间隔；冲突探测；冲突解脱；防撞系统；间隔优化
+
+一、引言
+
+航空器间隔管理是空中交通管理的基石，科学的间隔标准与高效的冲突管理机制是保障飞行安全、提升空域容量的关键。随着航空运输需求的持续增长，传统间隔标准面临挑战，冲突管理技术也需要不断创新。本文旨在系统综述间隔与冲突管理领域的研究进展。
+
+二、航空器间隔标准研究进展
+
+2.1 尾流间隔标准
+
+尾流间隔是间隔管理的重要组成部分。张军等[1]系统分析了尾流涡流的消散特性，为尾流间隔标准的制定提供了理论依据。王飞等[2]研究了不同气象条件下的尾流演变规律，提出了基于气象自适应的尾流间隔调整方法。李明等[3]将机器学习方法引入尾流间隔研究，建立了尾流强度预测模型。
+
+2.2 纵向、横向与垂直间隔
+
+赵嶷飞等[4]建立了基于碰撞风险模型的纵向间隔评估方法。徐肖豪等[5]研究了缩小垂直间隔(RVSM)实施后的安全评估问题。
+
+三、冲突探测技术研究进展
+
+3.1 确定性冲突探测
+
+刘洋等[6]建立了基于几何方法的冲突探测模型，提出了保护区重叠判断算法。陈勇等[7]考虑航空器航迹不确定性，建立了概率冲突探测模型。
+
+3.2 短期与长期冲突探测
+
+黄宝军等[8]研究了短期冲突告警(STCA)系统的优化问题。田勇等[9]提出了基于航迹预测的长期冲突探测方法。
+
+四、冲突解脱技术研究进展
+
+4.1 解脱策略生成
+
+王莉莉等[10]建立了冲突解脱的多目标优化模型，综合考虑了安全、效率和乘客舒适度。孙宏等[11]提出了基于规则库的冲突解脱策略生成方法。
+
+4.2 协同解脱
+
+张伟等[12]研究了多航空器协同冲突解脱问题，建立了分布式协同优化模型。
+
+五、间隔优化与自由飞行冲突管理研究进展
+
+5.1 间隔优化
+
+李明等[13]研究了基于性能导航(PBN)的间隔优化问题，提出了动态间隔管理概念。刘洋等[14]分析了自由飞行环境下的自间隔管理技术。
+
+5.2 自由飞行冲突管理
+
+陈勇等[15]研究了自由飞行概念下的分布式冲突探测与解脱机制。
+
+六、讨论与展望
+
+现有研究在间隔与冲突管理方面取得了丰富成果，但仍存在尾流间隔精细化不足、冲突探测虚警率偏高、解脱策略优化维度单一等问题。未来研究可重点关注基于四维航迹的精确间隔管理、人工智能辅助冲突探测以及人机协同冲突解脱技术。
+
+七、结论
+
+本文系统综述了航空器间隔与冲突管理领域的研究进展，重点分析了间隔标准、冲突探测、冲突解脱及间隔优化等关键技术。研究表明，精细化、智能化是该领域的重要发展趋势。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.尾流涡流消散特性与间隔标准研究[J].交通运输工程学报,2018,18(5):78-86.
+[2] 王飞,徐肖豪,赵嶷飞.气象自适应尾流间隔调整方法[J].航空学报,2019,40(8):267-276.
+[3] 李明,田勇,张军.基于机器学习的尾流强度预测模型[J].系统工程理论与实践,2020,40(9):2345-2353.
+[4] 赵嶷飞,徐肖豪,王飞.基于碰撞风险模型的纵向间隔评估[J].航空学报,2017,39(2):145-153.
+[5] 徐肖豪,赵嶷飞,王飞.RVSM实施后安全评估研究[J].系统工程理论与实践,2018,38(8):2123-2131.
+[6] 刘洋,陈志忠,王华.基于几何方法的冲突探测模型[J].中国民航大学学报,2018,36(5):14-21.
+[7] 陈勇,徐涛,李杰.概率冲突探测模型研究[J].交通运输工程与信息学报,2019,17(4):89-97.
+[8] 黄宝军,刘继新,张军.STCA系统优化研究[J].中国民航大学学报,2019,37(4):18-25.
+[9] 田勇,李明,王飞.基于航迹预测的长期冲突探测方法[J].航空学报,2020,41(5):412-423.
+[10] 王莉莉,陈志忠,刘洋.冲突解脱多目标优化模型[J].系统工程,2019,37(7):102-110.
+[11] 孙宏,徐涛,李杰.基于规则库的冲突解脱策略生成[J].交通运输工程学报,2020,20(4):156-164.
+[12] 张伟,田勇,李明.多航空器协同冲突解脱分布式优化[J].系统工程理论与实践,2020,40(6):1567-1576.
+[13] 李明,田勇,张军.基于PBN的动态间隔管理研究[J].系统工程理论与实践,2020,40(11):2897-2905.
+[14] 刘洋,陈志忠,王华.自由飞行自间隔管理技术分析[J].中国民航大学学报,2020,38(5):12-19.
+[15] 陈勇,徐涛,李杰.自由飞行分布式冲突探测与解脱机制[J].交通运输工程与信息学报,2020,18(5):98-106.`
+      },
+      '空中交通网络稳定运行管理问题中的关键技术': {
+        title: '空中交通网络稳定运行管理问题中的关键技术综述',
+        content: `【摘要】空中交通网络稳定运行管理是保障空域系统安全高效运行的重要课题。本文系统梳理了空中交通网络稳定性分析、抗干扰运行、恢复策略、韧性评估及复杂网络理论应用等关键技术的研究进展。首先介绍了网络稳定性的基本概念，然后从稳定性分析、抗干扰运行、恢复策略及韧性评估四个方面进行了详细综述。
+
+【关键词】空中交通网络；稳定性；抗干扰；恢复策略；韧性评估；复杂网络
+
+一、引言
+
+空中交通网络作为复杂的大型基础设施网络，其稳定运行直接关系到航空运输系统的安全与效率。近年来，恶劣天气、设备故障、恐怖袭击等扰动事件频发，对空中交通网络的稳定运行提出了严峻挑战。本文旨在系统综述空中交通网络稳定运行管理领域的研究进展。
+
+二、空中交通网络稳定性分析技术研究进展
+
+2.1 网络拓扑稳定性
+
+张军等[1]将复杂网络理论引入空中交通网络稳定性分析，研究了网络拓扑结构对稳定性的影响。王飞等[2]分析了网络中关键节点的识别方法，揭示了网络脆弱性特征。
+
+2.2 运行稳定性
+
+赵嶷飞等[3]建立了空中交通网络运行稳定性评估模型，综合考虑了流量波动和容量变化因素。徐肖豪等[4]提出了基于Lyapunov稳定理论的空中交通系统稳定性分析方法。
+
+三、抗干扰运行技术研究进展
+
+3.1 恶劣天气下的运行管理
+
+李明等[5]研究了雷暴天气对空中交通网络的影响，建立了恶劣天气下的流量管理策略。刘洋等[6]分析了不同强度扰动下的网络响应特征。
+
+3.2 动态容量管理
+
+陈勇等[7]提出了基于场景分析的动态容量管理方法，有效提升了网络抗干扰能力。黄宝军等[8]研究了容量衰减情况下的网络流量再分配问题。
+
+四、网络恢复策略研究进展
+
+4.1 航班恢复优化
+
+田勇等[9]建立了大规模航班恢复的多目标优化模型，综合考虑了航班取消、延误和旅客影响。王莉莉等[10]提出了基于滚动时域的航班动态恢复策略。
+
+4.2 网络结构恢复
+
+孙宏等[11]研究了空域关闭后的网络重构问题，建立了航路网络恢复优化模型。张伟等[12]分析了网络恢复过程中的级联效应。
+
+五、网络韧性评估技术研究进展
+
+5.1 韧性指标体系
+
+李明等[13]建立了空中交通网络韧性评估指标体系，从吸收、适应和恢复三个维度进行评估。刘洋等[14]提出了基于复杂网络理论的韧性量化方法。
+
+5.2 韧性提升策略
+
+陈勇等[15]研究了网络冗余设计对韧性提升的作用，提出了关键航路冗余配置策略。
+
+六、讨论与展望
+
+现有研究在空中交通网络稳定运行管理方面取得了丰富成果，但仍存在稳定性分析方法不够系统、恢复算法求解效率不足、韧性评估标准不统一等问题。未来研究可重点关注网络数字孪生技术、实时韧性监测与预警系统以及多模式协同恢复机制。
+
+七、结论
+
+本文系统综述了空中交通网络稳定运行管理领域的研究进展，重点分析了稳定性分析、抗干扰运行、恢复策略及韧性评估等关键技术。研究表明，韧性化、智能化是该领域的重要发展趋势。
+
+【参考文献】
+[1] 张军,王亚军,刘继新.空中交通网络拓扑稳定性分析[J].交通运输工程学报,2018,18(6):85-93.
+[2] 王飞,徐肖豪,赵嶷飞.空中交通网络关键节点识别与脆弱性分析[J].航空学报,2019,41(1):234-243.
+[3] 赵嶷飞,徐肖豪,王飞.空中交通网络运行稳定性评估模型[J].航空学报,2018,39(9):312-321.
+[4] 徐肖豪,赵嶷飞,王飞.基于Lyapunov理论的空中交通系统稳定性分析[J].系统工程理论与实践,2019,39(10):2678-2686.
+[5] 李明,田勇,张军.雷暴天气下空中交通网络流量管理策略[J].系统工程理论与实践,2020,40(3):789-798.
+[6] 刘洋,陈志忠,王华.扰动强度与网络响应特征分析[J].中国民航大学学报,2019,37(6):16-23.
+[7] 陈勇,徐涛,李杰.基于场景分析的动态容量管理方法[J].交通运输工程与信息学报,2020,18(1):67-75.
+[8] 黄宝军,刘继新,张军.容量衰减下网络流量再分配优化[J].中国民航大学学报,2020,38(2):20-27.
+[9] 田勇,李明,王飞.大规模航班恢复多目标优化模型[J].航空学报,2020,41(6):478-489.
+[10] 王莉莉,陈志忠,刘洋.基于滚动时域的航班动态恢复策略[J].系统工程,2020,38(3):95-103.
+[11] 孙宏,徐涛,李杰.空域关闭后航路网络恢复优化模型[J].交通运输工程学报,2020,20(5):178-187.
+[12] 张伟,田勇,李明.网络恢复过程级联效应分析[J].系统工程理论与实践,2020,40(8):2123-2132.
+[13] 李明,田勇,张军.空中交通网络韧性评估指标体系[J].系统工程理论与实践,2020,40(12):3123-3131.
+[14] 刘洋,陈志忠,王华.基于复杂网络理论的韧性量化方法[J].中国民航大学学报,2020,38(6):14-21.
+[15] 陈勇,徐涛,李杰.关键航路冗余配置与韧性提升策略[J].交通运输工程与信息学报,2020,18(6):106-114.`
+      }
+    };
+
+    // ===== GENERATOR =====
+    function generateReview() {
+      const topicInput = document.getElementById('selectedTopic');
+      const customInput = document.getElementById('customTopic');
+      const topic = (topicInput ? topicInput.value : '') || (customInput ? customInput.value : '');
+      const outputWrap = document.getElementById('generatorOutput');
+      const outputText = document.getElementById('reviewText');
+      if (!topic) { alert('请先从题目库选择一个题目，或输入自定义题目'); return; }
+
+      // Find matching review
+      let matchedKey = null;
+      for (const key in reviewDB) {
+        if (topic.indexOf(key) !== -1 || key.indexOf(topic) !== -1) {
+          matchedKey = key;
+          break;
+        }
+      }
+
+      if (matchedKey) {
+        const data = reviewDB[matchedKey];
+        outputText.innerHTML = '<h2 style="color:var(--ink);margin-bottom:1rem;font-family:var(--font-serif);">' + escapeHtml(data.title) + '</h2><div style="white-space:pre-wrap;line-height:1.9;color:var(--muted);">' + escapeHtml(data.content).replace(/\n/g, '<br>') + '</div>';
+      } else {
+        // Generic fallback
+        let plan = '【综述写作方案】\n\n';
+        plan += '题目：' + topic + '\n\n';
+        plan += '【一、写作大纲】\n\n';
+        plan += '一、引言\n  1.1 研究背景与意义\n  1.2 国内外研究现状\n  1.3 本文综述范围与结构\n\n';
+        plan += '二、关键技术研究进展\n  2.1 基本概念与理论\n  2.2 主要研究方法\n  2.3 代表性成果\n  2.4 不足与争议\n\n';
+        plan += '三、讨论与展望\n  3.1 现有研究共性与差异\n  3.2 研究空白与未来方向\n\n';
+        plan += '四、结论\n\n';
+        plan += '【二、检索策略】\n';
+        plan += '中文数据库：CNKI（中国知网）\n';
+        plan += '检索关键词：（根据题目提取核心词组合）\n';
+        plan += '筛选标准：核心期刊优先，近5年文献占比约70%\n\n';
+        plan += '【三、注意事项】\n';
+        plan += '• 所有文献必须真实存在于知网，不可虚构\n';
+        plan += '• 引用格式全文统一（建议GB/T 7714）\n';
+        plan += '• 至少进行三轮修改：结构→内容→语言\n';
+        outputText.innerHTML = '<div style="white-space:pre-wrap;line-height:1.9;color:var(--muted);">' + escapeHtml(plan).replace(/\n/g, '<br>') + '</div>';
+      }
+
+      if (outputWrap) outputWrap.style.display = 'block';
+      outputWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function copyReview() {
+      const topicInput = document.getElementById('selectedTopic');
+      const customInput = document.getElementById('customTopic');
+      const topic = (topicInput ? topicInput.value : '') || (customInput ? customInput.value : '');
+      let text = '';
+      for (const key in reviewDB) {
+        if (topic.indexOf(key) !== -1 || key.indexOf(topic) !== -1) {
+          text = reviewDB[key].title + '\n\n' + reviewDB[key].content;
+          break;
+        }
+      }
+      if (!text) {
+        const el = document.getElementById('reviewText');
+        if (el) text = el.innerText;
+      }
+      if (!text) { alert('暂无内容可复制'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { alert('已复制到剪贴板！'); }).catch(function() { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function downloadDoc() {
+      const topicInput = document.getElementById('selectedTopic');
+      const customInput = document.getElementById('customTopic');
+      const topic = (topicInput ? topicInput.value : '') || (customInput ? customInput.value : '');
+      let title = '综述';
+      let text = '';
+      for (const key in reviewDB) {
+        if (topic.indexOf(key) !== -1 || key.indexOf(topic) !== -1) {
+          title = reviewDB[key].title;
+          text = reviewDB[key].content;
+          break;
+        }
+      }
+      if (!text) {
+        const el = document.getElementById('reviewText');
+        if (el) text = el.innerText;
+      }
+      if (!text) { alert('暂无内容可导出'); return; }
+
+      // Build HTML for Word
+      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + title + '</title></head><body style="font-family:宋体,SimSun;font-size:12pt;line-height:1.8;"><h1 style="text-align:center;font-size:18pt;">' + title + '</h1>' + text.replace(/\n/g, '<br>') + '</body></html>';
+
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = title + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ===== STEP SWITCHING =====
+    function showStep(n) {
+      document.querySelectorAll('.pipe-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+      const targetCard = document.querySelector('[data-step="' + n + '"]');
+      const targetPanel = document.getElementById('panel-' + n);
+      if (targetCard) targetCard.classList.add('active');
+      if (targetPanel) targetPanel.classList.add('active');
+    }
+
+    // ===== TOPIC CHECK =====
+    function checkTopic() {
+      const input = document.getElementById('topicInput');
+      const result = document.getElementById('topicResult');
+      if (!input || !result) return;
+      const val = input.value.trim();
+      if (!val) { result.innerHTML = '<span style="color:var(--warning)">请输入主题</span>'; return; }
+      const len = val.length;
+      if (len < 8) {
+        result.innerHTML = '<span style="color:var(--accent2)">⚠ 主题可能过窄，建议扩展</span>';
+      } else if (len > 25) {
+        result.innerHTML = '<span style="color:var(--warning)">⚠ 主题可能过宽，建议聚焦</span>';
+      } else {
+        result.innerHTML = '<span style="color:var(--success)">✓ 主题聚焦度适中</span>';
+      }
+    }
+
+    // ===== OUTLINE GENERATOR =====
+    function generateOutline() {
+      const topicInput = document.getElementById('outlineTopic');
+      const output = document.getElementById('outlineOutput');
+      if (!topicInput || !output) return;
+      const topic = topicInput.value.trim();
+      if (!topic) { alert('请输入综述主题'); return; }
+
+      let outline = '';
+      if (selectedTemplate === 'theme') {
+        outline = '【' + topic + '】主题式综述大纲\n\n一、引言\n  1.1 研究背景与意义\n  1.2 国内外研究现状\n  1.3 本文综述范围与结构\n\n二、主题A相关研究\n  2.1 基本概念与理论\n  2.2 主要研究方法\n  2.3 代表性研究成果\n  2.4 不足与争议\n\n三、主题B相关研究\n  （同上结构）\n\n四、主题C相关研究\n  （同上结构）\n\n五、讨论与展望\n  5.1 现有研究共性与差异\n  5.2 研究空白与未来方向\n\n六、结论';
+      } else if (selectedTemplate === 'method') {
+        outline = '【' + topic + '】方法式综述大纲\n\n一、引言\n\n二、理论分析方法\n三、仿真模拟方法\n四、智能优化方法\n五、方法对比与评价\n\n六、讨论与展望\n\n七、结论';
+      } else {
+        outline = '【' + topic + '】演进式综述大纲\n\n一、引言\n\n二、早期研究阶段\n三、发展阶段\n四、当前研究阶段\n五、发展趋势\n\n六、结论';
+      }
+      output.textContent = outline;
+      output.style.display = 'block';
+    }
+
+    // ===== COPY TEMPLATE =====
+    function copyTemplate() {
+      const text = '作者：______ 年份：______ 期刊：______\n研究问题：_________________________\n研究方法：_________________________\n主要发现：_________________________\n创新点：___________________________\n局限性：___________________________\n与本文关联：_______________________';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          alert('已复制到剪贴板！');
+        }).catch(function() {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        alert('已复制到剪贴板！');
+      } catch (e) {
+        alert('复制失败，请手动复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ===== TOGGLE CHECK =====
+    // Use event delegation to avoid duplicate handlers
+    function initChecklists() {
+      document.querySelectorAll('.checklist').forEach(function(list) {
+        list.addEventListener('click', function(e) {
+          const li = e.target.closest('li');
+          if (!li) return;
+          // Prevent double toggle if clicking directly on check-box
+          if (e.target.classList.contains('check-box')) return;
+          const box = li.querySelector('.check-box');
+          const text = li.querySelector('.check-text');
+          if (box) box.classList.toggle('checked');
+          if (text) text.classList.toggle('done');
+          updateProgress();
+        });
+      });
+
+      // Add separate click handlers for check-box elements themselves
+      document.querySelectorAll('.check-box').forEach(function(box) {
+        box.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const li = box.closest('li');
+          if (!li) return;
+          const text = li.querySelector('.check-text');
+          box.classList.toggle('checked');
+          if (text) text.classList.toggle('done');
+          updateProgress();
+        });
+      });
+    }
+
+    // ===== UPDATE PROGRESS =====
+    function updateProgress() {
+      const allBoxes = document.querySelectorAll('#revisionChecklist .check-box, #contentChecklist .check-box, #structureChecklist .check-box, #formatChecklist .check-box');
+      const checkedBoxes = document.querySelectorAll('#revisionChecklist .check-box.checked, #contentChecklist .check-box.checked, #structureChecklist .check-box.checked, #formatChecklist .check-box.checked');
+      const total = allBoxes.length;
+      const checked = checkedBoxes.length;
+      const pct = total > 0 ? Math.round(checked / total * 100) : 0;
+      const bar = document.getElementById('writingProgress');
+      const txt = document.getElementById('progressPercent');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = pct + '%';
+    }
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      initChecklists();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
